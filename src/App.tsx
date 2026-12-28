@@ -5,6 +5,7 @@ import { Panier } from "./components/Panier";
 import { catalogue } from "./catalogue";
 import type { Produit, LignePanier } from "./types";
 import { ajouterAuPanier, retirerDuPanier, nombreArticles } from "./panier";
+import { BarreFiltres } from "./components/BarreFiltres";
 
 function App() {
   const [panier, setPanier] = useState<LignePanier[]>([]);
@@ -19,7 +20,6 @@ function App() {
     setPanier(retirerDuPanier(panier, idProduit));
   }
 
-  // nouveau : les produits qui respectent les deux filtres
   const texte = recherche.trim().toLowerCase();
   const produitsAffiches = catalogue.filter((p) => {
     const bonneCategorie = categorie === "toutes" || p.categorie === categorie;
@@ -32,21 +32,12 @@ function App() {
       <Entete nombreArticles={nombreArticles(panier)} />
       <main className="page">
         <section>
-          <div className="filtres">
-            <input
-              type="search"
-              placeholder="Rechercher un produit"
-              value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
-            />
-            <select value={categorie} onChange={(e) => setCategorie(e.target.value)}>
-              <option value="toutes">Toutes les catégories</option>
-              <option value="vetements">Vêtements</option>
-              <option value="chaussures">Chaussures</option>
-              <option value="accessoires">Accessoires</option>
-              <option value="maison">Maison</option>
-            </select>
-          </div>
+          <BarreFiltres
+  recherche={recherche}
+  categorie={categorie}
+  onRechercheChange={setRecherche}
+  onCategorieChange={setCategorie}
+/>
           <Catalogue produits={produitsAffiches} onAjouter={ajouter} />
         </section>
         <Panier lignes={panier} onRetirer={retirer} />
